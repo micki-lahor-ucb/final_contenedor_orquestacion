@@ -1,0 +1,51 @@
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ docker compose up -d
+ Network proyecto_final_todo-network  Creating
+ Network proyecto_final_todo-network  Created
+ Container todo-redis  Creating
+ Container todo-database  Creating
+ Container todo-redis  Created
+ Container todo-database  Created
+ Container todo-backend  Creating
+ Container todo-notification-service  Creating
+ Container todo-backend  Created
+ Container todo-frontend  Creating
+ Container todo-notification-service  Created
+ Container todo-frontend  Created
+ Container todo-nginx  Creating
+ Container todo-nginx  Created
+ Container todo-redis  Starting
+ Container todo-database  Starting
+ Container todo-database  Started
+ Container todo-redis  Started
+ Container todo-redis  Waiting
+ Container todo-database  Waiting
+ Container todo-redis  Waiting
+ Container todo-database  Waiting
+ Container todo-database  Healthy
+ Container todo-database  Healthy
+ Container todo-redis  Healthy
+ Container todo-notification-service  Starting
+ Container todo-redis  Healthy
+ Container todo-backend  Starting
+ Container todo-backend  Started
+ Container todo-backend  Waiting
+ Container todo-notification-service  Started
+ Container todo-backend  Healthy
+ Container todo-frontend  Starting
+ Container todo-frontend  Started
+ Container todo-nginx  Starting
+ Container todo-nginx  Started
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ docker compose ps
+NAME                        IMAGE                                 COMMAND                  SERVICE                CREATED          STATUS                             PORTS
+todo-backend                mickilahor/todo-backend:v1.2.0        "docker-entrypoint.s…"   backend                56 seconds ago   Up 44 seconds (healthy)            0.0.0.0:3001->3001/tcp
+todo-database               postgres:15-alpine                    "docker-entrypoint.s…"   database               56 seconds ago   Up 55 seconds (healthy)            5432/tcp
+todo-frontend               proyecto_final-frontend               "/docker-entrypoint.…"   frontend               56 seconds ago   Up 13 seconds (health: starting)   0.0.0.0:3000->80/tcp
+todo-nginx                  nginx:alpine                          "/docker-entrypoint.…"   nginx                  56 seconds ago   Up 13 seconds (health: starting)   0.0.0.0:8080->80/tcp
+todo-notification-service   proyecto_final-notification-service   "docker-entrypoint.s…"   notification-service   56 seconds ago   Up 44 seconds (healthy)            0.0.0.0:3003->3003/tcp
+todo-redis                  redis:7-alpine                        "docker-entrypoint.s…"   redis                  56 seconds ago   Up 55 seconds (healthy)            6379/tcp
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$

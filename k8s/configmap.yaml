@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-config
+  namespace: todo-app
+data:
+  DB_NAME: "todo_db"
+  DB_USERNAME: "postgres"
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+  NODE_ENV: "production"
+  JWT_SECRET: "your-super-secret-jwt-key-change-in-production"
+  FRONTEND_URL: "http://frontend-service"
+  BACKEND_URL: "http://backend-service"
+  FRONTEND_URLS: "http://localhost:8080"
+  AUTH_SERVICE_URL: "http://auth-service"
+  NOTIFICATION_SERVICE_URL: "http://notification-service:3003"

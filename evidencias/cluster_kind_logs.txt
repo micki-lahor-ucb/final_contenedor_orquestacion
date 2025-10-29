@@ -1,0 +1,113 @@
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ ./kind.exe create cluster --config k8s/kind-config.yaml
+kubectl apply -f k8s/namespace.yaml -f k8s/secret.yaml -f k8s/configmap.yaml -f k8s/postgres-init-configmap.yaml
+kubectl apply -f k8s/postgres-deployment.yaml -f k8s/redis-deployment.yaml -f k8s/services.yaml
+kubectl apply -f k8s/ingress-class.yaml -f k8s/ingress-nginx.yaml
+
+kubectl apply -f k8s/backend-deployment.yaml -f k8s/notification-service-deployment.yaml -f k8s/frontend-deployment.yaml
+kubectl apply -f k8s/ingress.yaml -f k8s/ingress-api.yaml
+
+kubectl wait --for=condition=available deployment/ingress-nginx-controller -n ingress-nginx --timeout=180s
+kubectl wait --for=condition=available -n todo-app deployment/postgres-deployment deployment/redis-deployment deployment/backend-deployment deployment/notification-service-deployment deployment/frontend-deployment --timeout=180sCreating cluster "todo-cluster" ...
+ • Ensuring node image (kindest/node:v1.27.3) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.27.3) 🖼
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+Set kubectl context to "kind-todo-cluster"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-todo-cluster
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ ./kind.exe load docker-image mickilahor/todo-backend:v1.2.0 mickilahor/todo-frontend:latest mickilahor/todo-notification-service:latest --name todo-cluster
+Image: "mickilahor/todo-backend:v1.2.0" with ID "sha256:e01b7a0ff55c3af10f063551ac029ef6eefe501cd786bdb0dbf75f70956adb9a" not yet present on node "todo-cluster-control-plane", loading...
+Image: "mickilahor/todo-backend:v1.2.0" with ID "sha256:e01b7a0ff55c3af10f063551ac029ef6eefe501cd786bdb0dbf75f70956adb9a" not yet present on node "todo-cluster-worker", loading...
+Image: "mickilahor/todo-backend:v1.2.0" with ID "sha256:e01b7a0ff55c3af10f063551ac029ef6eefe501cd786bdb0dbf75f70956adb9a" not yet present on node "todo-cluster-worker2", loading...
+Image: "mickilahor/todo-frontend:latest" with ID "sha256:f0be12f125926b2c16c093d1ad583d3ec53c486622fa01d67fce032407d44808" not yet present on node "todo-cluster-control-plane", loading...
+Image: "mickilahor/todo-frontend:latest" with ID "sha256:f0be12f125926b2c16c093d1ad583d3ec53c486622fa01d67fce032407d44808" not yet present on node "todo-cluster-worker", loading...
+Image: "mickilahor/todo-frontend:latest" with ID "sha256:f0be12f125926b2c16c093d1ad583d3ec53c486622fa01d67fce032407d44808" not yet present on node "todo-cluster-worker2", loading...
+Image: "mickilahor/todo-notification-service:latest" with ID "sha256:334168d0b716c459e8fd167ab1660522c12d94495ef996b8626987ab934599e2" not yet present on node "todo-cluster-control-plane", loading...
+Image: "mickilahor/todo-notification-service:latest" with ID "sha256:334168d0b716c459e8fd167ab1660522c12d94495ef996b8626987ab934599e2" not yet present on node "todo-cluster-worker", loading...
+Image: "mickilahor/todo-notification-service:latest" with ID "sha256:334168d0b716c459e8fd167ab1660522c12d94495ef996b8626987ab934599e2" not yet present on node "todo-cluster-worker2", loading...
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ kubectl apply -f k8s/namespace.yaml -f k8s/secret.yaml -f k8s/configmap.yaml -f k8s/postgres-init-configmap.yaml
+namespace/todo-app created
+secret/todo-secrets created
+configmap/todo-config created
+configmap/postgres-init-script created
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ kubectl apply -f k8s/postgres-deployment.yaml -f k8s/redis-deployment.yaml -f k8s/services.yaml
+deployment.apps/postgres-deployment created
+persistentvolumeclaim/postgres-pvc created
+deployment.apps/redis-deployment created
+persistentvolumeclaim/redis-pvc created
+service/postgres-service created
+service/redis-service created
+service/backend-service created
+service/frontend-service created
+service/notification-service created
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ kubectl apply -f k8s/ingress-class.yaml -f k8s/ingress-nginx.yaml
+ingressclass.networking.k8s.io/nginx created
+namespace/ingress-nginx created
+clusterrole.rbac.authorization.k8s.io/ingress-nginx created
+clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx created
+serviceaccount/ingress-nginx created
+configmap/ingress-nginx-controller created
+service/ingress-nginx-controller created
+deployment.apps/ingress-nginx-controller created
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ kubectl apply -f k8s/backend-deployment.yaml -f k8s/notification-service-deployment.yaml -f k8s/frontend-deployment.yaml
+Warning: spec.template.spec.containers[0].env[12].name: duplicate name "REDIS_PASSWORD"
+deployment.apps/backend-deployment created
+deployment.apps/notification-service-deployment created
+deployment.apps/frontend-deployment created
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ kubectl apply -f k8s/ingress.yaml -f k8s/ingress-api.yaml
+ingress.networking.k8s.io/todo-ingress created
+ingress.networking.k8s.io/todo-ingress-api created
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ kubectl wait --for=condition=available deployment/ingress-nginx-controller -n ingress-nginx --timeout=180s
+deployment.apps/ingress-nginx-controller condition met
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ kubectl get pods -n todo-app
+NAME                                               READY   STATUS    RESTARTS        AGE
+backend-deployment-c95c95f9f-grd9n                 1/1     Running   1 (3m47s ago)   4m20s
+backend-deployment-c95c95f9f-lp7zj                 1/1     Running   1 (3m47s ago)   4m20s
+frontend-deployment-5bcd67fc6c-vfz27               1/1     Running   0               4m20s
+frontend-deployment-5bcd67fc6c-zpkmp               1/1     Running   0               4m20s
+notification-service-deployment-6678fdfb96-4xnrr   1/1     Running   1 (3m41s ago)   4m20s
+notification-service-deployment-6678fdfb96-6bmjh   1/1     Running   1 (3m40s ago)   4m20s
+postgres-deployment-5695fc9f45-z8kx2               1/1     Running   0               4m23s
+redis-deployment-c5c5847-9fzsg                     1/1     Running   0               4m23s

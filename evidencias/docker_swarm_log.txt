@@ -1,0 +1,33 @@
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ docker stack ls
+NAME      SERVICES
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ docker stack deploy -c stack-deploy.yml todo
+Since --detach=false was not specified, tasks will be created in the background.
+In a future release, --detach=false will become the default.
+Creating network todo_todo-network
+Creating service todo_frontend
+Creating service todo_nginx
+Creating service todo_database
+Creating service todo_redis
+Creating service todo_backend
+Creating service todo_notification-service
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ docker stack ls
+NAME      SERVICES
+todo      6
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$ docker stack services todo
+ID             NAME                        MODE         REPLICAS   IMAGE                                         PORTS
+x6io0wwdrk6y   todo_backend                replicated   1/1        mickilahor/todo-backend:v1.2.0
+hxh0sepymo4r   todo_database               replicated   1/1        postgres:15-alpine
+4x1ysvd8tgvz   todo_frontend               replicated   1/1        mickilahor/todo-frontend:latest
+t1v3ejvs05sa   todo_nginx                  replicated   1/1        nginx:alpine                                  *:8080->80/tcp, *:8443->443/tcp
+tuhven4c7fxe   todo_notification-service   replicated   1/1        mickilahor/todo-notification-service:latest
+9on9kcgjhv4q   todo_redis                  replicated   1/1        redis:7-alpine
+
+OMEN@MICKI-HP MINGW64 /d/Maestria_Ingenieria_Software_Avanzado/modulo9_conteiners_orquestacion/proyecto_final
+$
